@@ -6,7 +6,7 @@ A quiet, zero-dependency browser tool for logging overcast cloud layers, air hea
 
 ## About
 
-A self-contained static web tool for recording overcast sky conditions—cloud layer type, air weight, rain steadiness, and brief sensory notes—with local persistence and plain-text slip export.
+A self-contained static web tool for recording overcast sky conditions—cloud layer type, air weight, rain steadiness, wind draft, and brief sensory notes—with local persistence and plain-text slip export.
 
 - **Kind:** web_tool
 - **Language:** HTML/CSS/JS

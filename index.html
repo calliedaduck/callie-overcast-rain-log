@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overcast Sky &amp; Rain-Weight Log</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <p class="eyebrow">Field Slip // Sky &amp; Weather</p>
+      <h1>Overcast Sky &amp; Rain-Weight Log</h1>
+      <p class="subtitle">A quiet record of cloud layers, air heaviness, and steady rain.</p>
+    </header>
+
+    <main class="workspace">
+      <section class="slip-card" aria-labelledby="slip-heading">
+        <div class="card-header">
+          <h2 id="slip-heading">New Observation Slip</h2>
+          <span class="slip-stamp" id="current-date-label"></span>
+        </div>
+
+        <form id="slip-form" novalidate>
+          <fieldset class="field-group">
+            <legend>Cloud Layer</legend>
+            <div class="layer-grid" role="radiogroup" aria-label="Cloud layer type">
+              <label class="layer-option">
+                <input type="radio" name="cloudLayer" value="Stratus" checked>
+                <span class="layer-name">Stratus</span>
+                <span class="layer-desc">Flat, low, even grey</span>
+              </label>
+              <label class="layer-option">
+                <input type="radio" name="cloudLayer" value="Nimbostratus">
+                <span class="layer-name">Nimbostratus</span>
+                <span class="layer-desc">Thick, dark, rain-bearing</span>
+              </label>
+              <label class="layer-option">
+                <input type="radio" name="cloudLayer" value="Altostratus">
+                <span class="layer-name">Altostratus</span>
+                <span class="layer-desc">High, muted, milky sheet</span>
+              </label>
+              <label class="layer-option">
+                <input type="radio" name="cloudLayer" value="Stratocumulus">
+                <span class="layer-name">Stratocumulus</span>
+                <span class="layer-desc">Soft, lumpy, low rolls</span>
+              </label>
+              <label class="layer-option">
+                <input type="radio" name="cloudLayer" value="Low Mist">
+                <span class="layer-name">Low Mist</span>
+                <span class="layer-desc">Damp veil near the ground</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="sliders-group">
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <label for="air-weight">Air Heaviness</label>
+                <output id="air-weight-out" for="air-weight">5 / 10</output>
+              </div>
+              <input type="range" id="air-weight" name="airWeight" min="1" max="10" value="5">
+              <div class="scale-hints">
+                <span>Crisp</span>
+                <span>Dense</span>
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <label for="rain-steadiness">Rain Steadiness</label>
+                <output id="rain-steadiness-out" for="rain-steadiness">3 / 10</output>
+              </div>
+              <input type="range" id="rain-steadiness" name="rainSteadiness" min="0" max="10" value="3">
+              <div class="scale-hints">
+                <span>Dry / Mist</span>
+                <span>Steady Pour</span>
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <label for="wind-draft">Wind &amp; Draft</label>
+                <output id="wind-draft-out" for="wind-draft">2 / 10</output>
+              </div>
+              <input type="range" id="wind-draft" name="windDraft" min="0" max="10" value="2">
+              <div class="scale-hints">
+                <span>Still</span>
+                <span>Brisk</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-box" id="sky-preview" aria-live="polite">
+            <span class="preview-label">Current Reading</span>
+            <p class="preview-text" id="preview-text">Stratus · Air 5/10 · Rain 3/10 · Wind 2/10</p>
+          </div>
+
+          <div class="field-group">
+            <label for="note-input">Sensory Note <span class="optional">(optional)</span></label>
+            <textarea id="note-input" name="note" rows="3" maxlength="240" placeholder="e.g. Wet slate smell, puddles barely rippling, quiet street."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Log Slip</button>
+            <button type="reset" class="btn btn-ghost" id="reset-btn">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="log-card" id="log-section" aria-labelledby="log-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="log-heading">Saved Slips</h2>
+            <p class="log-count" id="log-count">0 entries</p>
+          </div>
+          <div class="log-actions">
+            <button type="button" class="btn btn-secondary" id="export-btn">Export .txt</button>
+            <button type="button" class="btn btn-ghost" id="clear-btn">Clear</button>
+          </div>
+        </div>
+
+        <p class="empty-state" id="empty-state">No sky slips logged yet. Record the current overcast layer to begin.</p>
+        <ul class="log-list" id="log-list" aria-live="polite"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
